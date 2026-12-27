@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KANENUS | Group Banking Authorization System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- LOGIN SCREEN -->
+    <main id="login-screen" class="login-screen">
+
+        <div class="login-container">
+
+            <div class="logo-container">
+                <img
+                    src="assets/kanenus-logo.png"
+                    alt="KANENUS Logo"
+                    class="kanenus-logo"
+                >
+            </div>
+
+            <h1>Welcome to KANENUS</h1>
+
+            <p class="system-description">
+                Group Banking Authorization System
+            </p>
+
+            <p class="tagline">
+                Secure. Transparent. Decentralized.
+            </p>
+
+            <button id="connect-wallet-btn" class="connect-wallet-btn">
+                Connect Wallet
+            </button>
+
+            <p id="login-message" class="login-message">
+                Connect your registered wallet to continue.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- MAIN APPLICATION -->
+    <div id="app-screen" class="app-screen" hidden>
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <img
+                    src="assets/kanenus-logo.png"
+                    class="sidebar-logo"
+                >
+                <h2>KANENUS</h2>
+            </div>
+
+
+            <div class="sidebar-user">
+                <p id="user-wallet">Wallet not connected</p>
+                <span id="user-role">Role</span>
+            </div>
+
+            <!-- NAVIGATION -->
+            <nav class="sidebar-navigation">
+
+                <button
+                    class="nav-link active"
+                    data-section="dashboard"
+                >
+                    Dashboard
+                </button>
+
+                <button
+                    class="nav-link"
+                    data-section="new-request"
+                >
+                    New Request
+                </button>
+
+                <button
+                    class="nav-link"
+                    data-section="approvals"
+                    data-role="signatory"
+                >
+                    Approvals
+                </button>
+
+                <button
+                    class="nav-link"
+                    data-section="history"
+                >
+                    History
+                </button>
+
+                <button
+                    class="nav-link"
+                    data-section="members"
+                >
+                    Members
+                </button>
+
+                <button
+                    class="nav-link"
+                    data-section="bank-processing"
+                    data-role="bank-operator"
+                >
+                    Bank Processing
+                </button>
+
+            </nav>
+
+
+            <!-- LOGOUT -->
+            <div class="sidebar-bottom">
+                <button id="logout-btn" class="logout-btn">
+                    Logout
+                </button>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- DASHBOARD SECTION -->
+            <section id="dashboard" class="content-section">
+
+                <div class="section-header">
+                    <h1>Dashboard</h1>
+                    <p>
+                        Overview of your group's authorization activities.
+                    </p>
+                </div>
+
+                <div class="dashboard-balance">
+                    <p>Simulated Group Balance</p>
+                    <h2 id="group-balance">ETB 0.00</h2>
+                    <small>
+                        Demonstration balance — not a real bank balance.
+                    </small>
+                </div>
+
+                <div class="dashboard-stats">
+
+                    <div class="stat-card">
+                        <h3>Pending</h3>
+                        <p id="pending-count">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Authorized</h3>
+                        <p id="authorized-count">0</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Expired</h3>
+                        <p id="expired-count">0</p>
+                    </div>
+
+                </div>
+
+                <!-- Recent Requests -->
+                <div class="dashboard-recent">
+
+                    <h2>Recent Requests</h2>
+
+                    <!-- State 1: Requests exist -->
+                    <div id="recent-requests" hidden>
+
+                        <div class="recent-request-item">
+                            <div>
+                                <strong>Request #003</strong>
+                                <p>Recipient: 0x93B...D410</p>
+                            </div>
+                            <div>
+                                <strong>ETB 25,000.00</strong>
+                                <span class="history-status pending">Pending</span>
+                            </div>
+                        </div>
+
+                        <div class="recent-request-item">
+                            <div>
+                                <strong>Request #002</strong>
+                                <p>Recipient: 0x36E...C805</p>
+                            </div>
+                            <div>
+                                <strong>ETB 12,000.00</strong>
+                                <span class="history-status authorized">Authorized</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- State 2: No requests exist -->
+                    <div id="dashboard-empty-state" class="empty-state">
+                        <div class="empty-state-icon">
+                            <span>📋</span>
+                        </div>
+
+                        <h3>No Requests Yet</h3>
+
+                        <p>
+                            Your group's transaction activity will appear here
+                            once a request is submitted.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- NEW REQUEST SECTION -->
+            <section
+                id="new-request" class="content-section" hidden>
+
+                <div class="section-header">
+                    <h1>New Request</h1>
+                    <p>Submit a new group transaction request.</p>
+                </div>
+
+                <div class="content-card">
+
+                    <form id="request-form">
+
+                        <label for="recipient-address">
+                            Recipient Wallet Address
+                        </label>
+
+                        <input
+                            type="text"
+                            id="recipient-address"
+                            placeholder="Enter recipient wallet address"
+                            required
+                        >
+                        <label for="request-amount">
+                            Amount (ETB)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="request-amount"
+                            min="1"
+                            placeholder="Enter amount"
+                            required
+                        >
+                        <p class="form-notice">
+                            Only one pending request is allowed for the group
+                            at a time.
+                        </p>
+
+
+                        <button type="submit" class="primary-btn">
+                            Submit Request
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            
+            <!-- APPROVALS SECTION -->
+
+            <section id="approvals" class="content-section" hidden>
+
+                <div class="section-header">
+                    <div>
+                        <h1>Approvals</h1>
+                        <p>Review and authorize group transaction requests.</p>
+                    </div>
+                </div>
+
+                <!-- CASE 1: A pending request exists -->
+                <div id="approvals-pending-state" hidden>
+
+                    <div class="approval-card">
+
+                        <div class="approval-card-header">
+                            <div>
+                                <span id="approval-request-label" class="request-label">REQUEST #001</span>
+                                <h2>Transaction Authorization</h2>
+                            </div>
+                            <span id="approval-status" class="status-badge pending">Pending</span>
+                        </div>
+
+                        <div class="approval-amount">
+                            <span>Requested Amount</span>
+                            <h2 id="approval-amount">ETB 25,000.00</h2>
+                        </div>
+
+                        <div class="approval-details">
+                            <div>
+                                <span>Requested by</span>
+                                <strong id="approval-requester">0x71C...A82F</strong>
+                            </div>
+                            <div>
+                                <span>Recipient</span>
+                                <strong id="approval-recipient">0x93B...D410</strong>
+                            </div>
+                            <div>
+                                <span>Request ID</span>
+                                <strong id="approval-request-id">#001</strong>
+                            </div>
+                            <div>
+                                <span>Expires in</span>
+                                <strong id="approval-expiry" class="expiry-text">23 hours 45 minutes</strong>
+                            </div>
+                        </div>
+
+                        <div class="approval-progress">
+                            <div class="progress-heading">
+                                <strong>Approval Progress</strong>
+                                <span id="approval-count">1 of 2 approvals</span>
+                            </div>
+
+                            <div class="progress-track">
+                                <div id="approval-progress-fill" class="progress-fill"></div>
+                            </div>
+
+                            <p id="approval-progress-message">
+                                One more authorized signatory must approve this request.
+                            </p>
+                        </div>
+
+                        <div class="approval-card-footer">
+                            <p>Review the transaction details before approving.</p>
+                            <button type="button" id="approve-request-button" class="approve-button">
+                                Approve Request
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- CASE 2: No pending request exists -->
+                <div id="approvals-empty-state">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">✓</div>
+                        <h2>No Pending Requests</h2>
+                        <p>
+                            There are currently no group transactions waiting
+                            for your approval.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="preview-note">
+                    Sample information is displayed for interface preview.
+                    Actual request information will come from the smart contract.
+                </p>
+
+            </section>
+
+            
+            <!-- HISTORY SECTION -->
+
+            <section id="history" class="content-section" hidden>
+
+                <div class="section-header">
+                    <div>
+                        <h1>Transaction History</h1>
+                        <p>View all group transaction requests and their records.</p>
+                    </div>
+                </div>
+
+                <!-- CASE 1: History exists -->
+                <div id="history-list-state" hidden>
+
+                    <div class="history-card">
+                        <div class="history-card-header">
+                            <h2>All Transactions</h2>
+                            <span id="history-record-count">0 Records</span>
+                        </div>
+
+                        <div class="history-table-wrapper">
+                            <table class="history-table">
+                                <thead>
+                                    <tr>
+                                        <th>Request</th>
+                                        <th>Amount</th>
+                                        <th>Requester</th>
+                                        <th>Status</th>
+                                        <th>Bank Processing</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="history-table-body">
+                                    <!-- JavaScript will insert transaction records here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- CASE 2: No history exists -->
+                <div id="history-empty-state">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">↗</div>
+                        <h2>No Transaction History</h2>
+                        <p>
+                            No group transaction requests have been recorded yet.
+                            Your transaction history will appear here.
+                        </p>
+                    </div>
+                </div>
+
+                <p class="preview-note">
+                    Sample records are displayed for interface preview.
+                    Actual transaction records will come from the smart contract.
+                </p>
+
+            </section>
+
+            <!-- MEMBERS SECTION -->
+
+            <section id="members" class="content-section" hidden>
+
+                <div class="section-header">
+                    <div>
+                        <h1>Group Members</h1>
+                        <p>View registered members and their authorization roles.</p>
+                    </div>
+                </div>
+
+                <!-- Authorized Signatories -->
+                <div class="members-group">
+                    <div class="members-group-header">
+                        <div>
+                            <h2>Authorized Signatories</h2>
+                            <p>Members permitted to approve transaction requests.</p>
+                        </div>
+                        <span class="member-count" id="signatory-count">
+                            3 Signatories
+                        </span>
+                    </div>
+
+                    <div class="members-grid" id="authorized-signatories-list">
+                        <!-- JavaScript will insert signatories here -->
+                    </div>
+                </div>
+
+                <!-- Ordinary Members -->
+                <div class="members-group">
+                    <div class="members-group-header">
+                        <div>
+                            <h2>Ordinary Members</h2>
+                            <p>Registered members who can submit transaction requests.</p>
+                        </div>
+                        <span class="member-count" id="ordinary-member-count">
+                            0 Members
+                        </span>
+                    </div>
+
+                    <!-- State 1: Members exist -->
+                    <div id="ordinary-members-list" class="members-grid" hidden>
+                        <!-- JavaScript will insert ordinary members here -->
+                    </div>
+
+                    <!-- State 2: No ordinary members -->
+                    <div id="ordinary-members-empty" class="empty-state">
+                        <div class="empty-state-icon">
+                            <span>👥</span>
+                        </div>
+                        <h3>No Ordinary Members Yet</h3>
+                        <p>No additional members have been registered in this group.</p>
+                    </div>
+                </div>
+
+                <!-- Admin: Add Member -->
+                <div class="add-member-card">
+                    <form id="add-member-form">
+                        <label for="new-member-address">Member Wallet Address</label>
+
+                        <div class="add-member-input-row">
+                            <input
+                                type="text"
+                                id="new-member-address"
+                                placeholder="Enter wallet address (0x...)"
+                            >
+                            <button
+                                type="submit"
+                                id="add-member-button"
+                                class="add-member-button"
+                            >
+                                + Register Member
+                            </button>
+                        </div>
+                    </form>
+
+                    <p class="admin-note">
+                        Only the group administrator can register new members.
+                    </p>
+                </div>
+
+                <p class="preview-note">
+                    Sample member information for interface preview.
+                </p>
+            </section>
+
+            <!-- BANK PROCESSING SECTION -->
+
+            <section id="bank-processing" class="content-section" hidden>
+
+                <div class="section-header">
+                    <div>
+                        <h1>Bank Processing</h1>
+                        <p>Process authorized group transactions and record their completion.</p>
+                    </div>
+                </div>
+
+                <!-- State 1: Authorized requests awaiting processing -->
+                <div id="bank-processing-list-state" hidden>
+
+                    <div class="bank-processing-header">
+                        <h2>Awaiting Processing</h2>
+                        <span class="member-count" id="bank-processing-count">
+                            0 Requests
+                        </span>
+                    </div>
+
+                    <div id="bank-processing-list">
+                        <!-- JavaScript will insert authorized requests here -->
+                    </div>
+
+                </div>
+
+                <!-- State 2: No requests awaiting processing -->
+                <div id="bank-processing-empty-state" class="empty-state">
+                    <div class="empty-state-icon">
+                        <span>🏦</span>
+                    </div>
+                    <h3>No Requests Awaiting Processing</h3>
+                    <p>
+                        There are currently no authorized requests waiting for bank processing.
+                    </p>
+                </div>
+
+                <p class="preview-note">
+                    Sample information for interface preview. No real bank transfer is performed.
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT -->
+    <script type="module" src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+</body>
+</html>
