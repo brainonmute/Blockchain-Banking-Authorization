@@ -1,23 +1,54 @@
-# Blockchain Banking Authorization
-## 1. Project Overview
-Blockchain Banking Authorization is a blockchain-based prototype designed to enable remote authorization of group banking transactions by multiple authorized members.
-## 2. The Problem
-In group bank accounts, transaction authorization can require physical presence of multiple signatories. When members are in different locations, obtaining their approvals can be difficult and time-consuming.
-## 3. My Proposed Solution
-I proposed a system where:
-- One member creates a transaction request.
-- Other authorized members review and approve it remotely.
-- A smart contract verifies the required approvals.
-- Once authorized, a simulated bank system processes the transaction.
-## 4. How It Works
-The blockchain handles authorization and records approval decisions to the bank. The bank retains custody of the money and executes the actual transfer.
-## 5. Technology Stack
+KANENUS – Blockchain-Based Group Transaction Authorization
+
+Project Overview
+
+KANENUS is a blockchain-based prototype designed to improve how group bank accounts authorize transactions.
+
+In many group accounts, multiple signatories must participate in approving withdrawals or transfers. Coordinating these approvals can be difficult, especially when signatories are not physically together.
+
+KANENUS demonstrates how blockchain smart contracts can make this process more transparent, accessible, and accountable.
+
+The Proposed Solution
+
+KANENUS uses a smart contract to manage transaction requests and approvals.
+
+The bank remains responsible for holding the money and executing the actual transfer. The blockchain is used to record transaction requests and enforce the required authorization.
+
+Main Features
+
+- Transaction Requests: Members can submit transaction requests.
+- Multiple Approvals: At least two of the three authorized signatories must approve a request.
+- Role-Based Access: Different permissions are assigned to ordinary members, signatories, the administrator, and the bank operator.
+- Transaction History: Members can view recorded transaction requests and their statuses.
+- Member Registration: The administrator can register new members.
+- Bank Processing: The prototype includes a bank-processing stage for authorized transactions.
+- Request Expiration: Pending requests expire after their deadline.
+
+Technologies Used
+
 - Solidity – Smart contract development
-- Remix IDE – Writing and testing smart contracts
-- Ethereum – Blockchain environment
-- HTML, CSS and JavaScript – User interface
-- GitHub – Project development and collaboration
-## 6. Project Scope
-This is an educational prototype. It will use test transactions and a simulated bank system. It does not connect to real bank accounts or transfer real money.
-## 7. Project Goal
-To demonstrate how blockchain can support transparent, verifiable and remote multi-member authorization of group banking transactions.
+- Remix IDE – Smart contract compilation and deployment
+- JavaScript – Application functionality
+- HTML and CSS – User interface
+- Ethers.js – Blockchain interaction
+- MetaMask – Wallet connection
+- Ethereum Sepolia – Test network
+
+Project Status
+
+KANENUS is currently a prototype under development.
+
+The smart contract and application demonstrate the proposed authorization process using test-network functionality. The bank-processing component is a simulation and is not connected to Awash Bank or any real banking system.
+
+Some frontend and blockchain integration features are still being tested and improved.
+
+Future Improvements
+
+- Complete and test all frontend-to-blockchain interactions.
+- Improve the bank-processing simulation.
+- Add a real banking integration in a future implementation, subject to bank approval and security requirements.
+- Improve application usability and security.
+
+Important Notice
+
+This project is an educational prototype. It does not hold real funds, execute real bank transfers, or replace existing banking systems.
