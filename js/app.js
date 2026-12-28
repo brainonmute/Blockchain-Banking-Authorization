@@ -354,34 +354,31 @@ function startDemoMode() {
     });
 }
 
+
 connectWalletButton.addEventListener("click", async () => {
     try {
         connectWalletButton.disabled = true;
         connectWalletButton.textContent = "Connecting...";
 
         const account = await connectWallet();
-
         await checkNetwork();
 
         const role = await getUserRole(account);
 
         openDashboard(account, role, "Blockchain");
 
-        // Load blockchain data only after wallet connection
         await loadApprovals();
         await loadHistory();
 
-    } } catch (error) {
+    } catch (error) {
         console.error("Wallet login failed. Opening Demo Mode:", error);
         startDemoMode();
-    }
 
     } finally {
         connectWalletButton.disabled = false;
         connectWalletButton.textContent = "Connect Wallet";
     }
 });
-
 // ==============================
 // LOGOUT & DISCONNECT WALLET
 // ==============================
