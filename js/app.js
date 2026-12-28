@@ -371,17 +371,10 @@ connectWalletButton.addEventListener("click", async () => {
         await loadApprovals();
         await loadHistory();
 
-    } catch (error) {
-        console.error("Wallet login failed:", error);
-
-        const useDemo = confirm(
-            "Wallet connection failed or was rejected.\n\n" +
-            "Would you like to continue in Demo Mode?"
-        );
-
-        if (useDemo) {
-            startDemoMode();
-        }
+    } } catch (error) {
+        console.error("Wallet login failed. Opening Demo Mode:", error);
+        startDemoMode();
+    }
 
     } finally {
         connectWalletButton.disabled = false;
