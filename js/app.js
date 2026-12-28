@@ -384,6 +384,7 @@ connectWalletButton.addEventListener("click", async () => {
 
     } catch (error) {
         console.error("Opening Demo Mode:", error);
+        alert("LOgin failed:"+error.message);
 
         // Automatically open Demo Mode
         startDemoMode();
