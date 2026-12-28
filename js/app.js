@@ -358,20 +358,34 @@ function startDemoMode() {
 connectWalletButton.addEventListener("click", async () => {
     try {
         connectWalletButton.disabled = true;
-        connectWalletButton.textContent = "Connecting...";
+        connectWalletButton.textContent = "Waiting for Wallet...";
 
-        const account = await connectWallet();
+        // Wait maximum 60 seconds for MetaMask
+        const account = await Promise.race([
+            connectWallet(),
+            new Promise((_, reject) =>
+                setTimeout(() => {
+                    reject(new Error("Wallet connection timed out after 60 seconds."));
+                }, 60000)
+            )
+        ]);
+
+        // Check Sepolia network
         await checkNetwork();
 
+        // Identify user's role
         const role = await getUserRole(account);
 
+        // Open Blockchain Dashboard
         openDashboard(account, role, "Blockchain");
 
         await loadApprovals();
         await loadHistory();
 
     } catch (error) {
-        console.error("Wallet login failed. Opening Demo Mode:", error);
+        console.error("Opening Demo Mode:", error);
+
+        // Automatically open Demo Mode
         startDemoMode();
 
     } finally {
